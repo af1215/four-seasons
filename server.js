@@ -36,7 +36,7 @@ app.get('/api/profile/:uid',wrap(async(q,r)=>{
 }));
 // ---------- 실시간 (접속/방) ----------
 const conns=new Map(),rooms=new Map();
-const WW=2400,ZONE=(x,y)=>(x<WW/2?0:1)+(y<WW/2?0:2);
+const WW=3600,ZONE=(x,y)=>(x<WW/2?0:1)+(y<WW/2?0:2);
 const send=(ws,o)=>{if(ws.readyState===1)ws.send(JSON.stringify(o))};
 const ping=u=>{const c=conns.get(u);if(c)send(c.ws,{t:'fr'})};
 async function friendIds(uid){
@@ -74,7 +74,7 @@ wss.on('connection',ws=>{
     if(m.t==='pos'){const x=+m.x,y=+m.y;if(isFinite(x)&&isFinite(y)){c.x=Math.max(0,Math.min(WW,x));c.y=Math.max(0,Math.min(WW,y))}}
     else if(m.t==='create'){
       const code=roomCode(),r={code,members:new Set(),orbs:new Map(),n:1};
-      for(let i=0;i<60;i++){const o=mkOrb(r);r.orbs.set(o.id,o)}
+      for(let i=0;i<130;i++){const o=mkOrb(r);r.orbs.set(o.id,o)}
       rooms.set(code,r);join(c,code);
     }
     else if(m.t==='join')join(c,String(m.code||'').toUpperCase());
